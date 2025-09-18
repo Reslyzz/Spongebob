@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SpongeBob Birthday Card</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Chewy&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Chewy', cursive;
+      background: url('https://images2.alphacoders.com/108/thumb-1920-1083806.png') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px;
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+      animation: floatIn 1.5s ease-out;
+      position: relative;
+    }
+
+    @keyframes floatIn {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sponge-img {
+      width: 180px;
+      height: 180px;
+      background: url('https://www.pngmart.com/files/22/Spongebob-PNG-Photos.png') no-repeat center center;
+      background-size: contain;
+      margin: 0 auto 20px;
+    }
+
+    .title-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .title-bg {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 140px;
+      background: url('https://i.pinimg.com/1200x/7a/2d/5c/7a2d5c8623c61a682a2d83668f883af7.jpg') no-repeat center center;
+      background-size: cover;
+      opacity: 0.6;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #ffcc00;
+      text-shadow: 2px 2px #ff66cc;
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #3399ff;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    .btn-audio {
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      background-color: #ff66cc;
+      border: none;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cc3399;
+    }
+
+    .btn-audio:hover {
+      background-color: #ff99cc;
+    }
+
+    .emoji {
+      font-size: 2rem;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="sponge-img"></div>
+
+    <div class="title-container">
+      <div class="title-bg"></div> <!-- Бичгийн арын зураг -->
+      <h1>Happy Birthday!</h1>
+    </div>
+
+    <h2>From Bikini Bottom with Love!</h2>
+
+    <p>
+      May your birthday be filled with jellyfishing, laughter,<br>
+      and Krabby Patties all day long! 🍔🎈
+    </p>
+
+    <button class="btn-audio" id="playBtn">🔊 Hear SpongeBob</button>
+    <div class="emoji">🍍🧽🦀</div>
+
+    <audio id="spongeAudio" preload="auto">
+      <source src="spongebob_happy_birthday.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script>
+    const playBtn = document.getElementById("playBtn");
+    const audio = document.getElementById("spongeAudio");
+
+    playBtn.addEventListener("click", () => {
+      audio.play()
+        .then(() => {
+          playBtn.disabled = true;
+          playBtn.textContent = "SpongeBob is singing!";
+        })
+        .catch(err => {
+          console.error("Audio error:", err);
+          alert("Oops! Your browser blocked the sound. Try clicking the play button again.");
+        });
+    });
+  </script>
+</body>
+</html>
